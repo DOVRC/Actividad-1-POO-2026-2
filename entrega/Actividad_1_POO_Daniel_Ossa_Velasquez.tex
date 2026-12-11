@@ -1,0 +1,475 @@
+% !TeX program = xelatex
+% Actividad 1 — Programación Orientada a Objetos (2026-2S)
+% Daniel Ossa Velásquez
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{calc}
+\usepackage{parskip}
+\usepackage{needspace}
+
+% Tipografía académica
+\setmainfont{Cambria}[
+  Ligatures=TeX,
+  BoldFont=Cambria Bold,
+  ItalicFont=Cambria Italic,
+  BoldItalicFont=Cambria Bold Italic
+]
+\setsansfont{Calibri}[
+  Scale=MatchLowercase,
+  BoldFont=Calibri Bold
+]
+\setmonofont{Consolas}[
+  Scale=0.86,
+  Ligatures=NoCommon
+]
+
+\definecolor{codebg}{RGB}{248,248,246}
+\definecolor{codeframe}{RGB}{210,210,205}
+\definecolor{keyword}{RGB}{25,55,95}
+\definecolor{comment}{RGB}{90,100,90}
+\definecolor{string}{RGB}{110,50,40}
+\definecolor{rulegray}{RGB}{120,120,120}
+\definecolor{unalgold}{RGB}{120,100,40}
+
+\renewcommand{\lstlistingname}{Código}
+\addto\captionsspanish{%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabla}%
+}
+
+\lstdefinestyle{java}{
+  language=Java,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\fontsize{8.0}{9.4}\selectfont,
+  keywordstyle=\color{keyword}\bfseries,
+  commentstyle=\color{comment}\itshape,
+  stringstyle=\color{string},
+  numbers=left,
+  numberstyle=\ttfamily\fontsize{6.8}{8.4}\selectfont\color{rulegray},
+  numbersep=6pt,
+  frame=single,
+  rulecolor=\color{codeframe},
+  framesep=4pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=2,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=1.2em,
+  framexleftmargin=1.0em,
+  morekeywords={override,var},
+  aboveskip=0.35em,
+  belowskip=0.45em,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+    {¿}{{?`}}1 {¡}{{!`}}1 {—}{{\textemdash}}1 {°}{{$^\circ$}}1
+    {π}{{$\pi$}}1 {²}{{$^2$}}1
+}
+\lstset{style=java}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,sf},
+  labelsep=period,
+  skip=5pt
+}
+
+\titleformat{\section}
+  {\needspace{7\baselineskip}\sffamily\Large\bfseries\color{black}}
+  {\thesection.}{0.55em}{}
+  [\vspace{-4pt}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{black}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{rulegray}Programación Orientada a Objetos --- Actividad 1}
+\fancyhead[R]{\small\sffamily\color{rulegray}Daniel Ossa Velásquez}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\githubrepo}{https://github.com/DOVRC/Actividad-1-POO-2026-2}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=keyword,
+  urlcolor=keyword,
+  citecolor=keyword,
+  pdftitle={Actividad 1 — Programación Orientada a Objetos},
+  pdfauthor={Daniel Ossa Velásquez}
+}
+
+\begin{document}
+
+% ==================== PORTADA ====================
+\begin{titlepage}
+  \centering
+  \vspace*{1.6cm}
+  {\sffamily\Large\bfseries UNIVERSIDAD NACIONAL DE COLOMBIA\par}
+  \vspace{0.25cm}
+  {\sffamily\large Sede Medellín --- Facultad de Minas\par}
+  \vspace{0.15cm}
+  {\sffamily\normalsize Departamento de Ciencias de la Computación y de la Decisión\par}
+
+  \vspace{1.6cm}
+  \rule{\linewidth}{1.2pt}\par
+  \vspace{0.55cm}
+  {\sffamily\Huge\bfseries Actividad 1\par}
+  \vspace{0.35cm}
+  {\sffamily\Large Fundamentos de Programación Orientada a Objetos en Java\par}
+  \vspace{0.25cm}
+  {\large Ejercicios resueltos N.\textdegree{}~4 y 5; ejercicios propuestos N.\textdegree{}~12, 14 y 17\par}
+  \vspace{0.55cm}
+  \rule{\linewidth}{1.2pt}\par
+
+  \vspace{1.8cm}
+  \begin{tabular}{@{}r@{\hspace{1.2em}}l@{}}
+    \textbf{\sffamily Asignatura:}   & Programación Orientada a Objetos (2026-2S) \\[0.45em]
+    \textbf{\sffamily Docente:}      & Walter Hugo Arboleda Mazo \\[0.45em]
+    \textbf{\sffamily Estudiante:}   & Daniel Ossa Velásquez \\[0.45em]
+    \textbf{\sffamily Modalidad:}    & Actividad individual (10\,\%) \\[0.45em]
+    \textbf{\sffamily Entorno:}      & OpenJDK 21 (UTF-8, consola estándar) \\[0.45em]
+    \textbf{\sffamily Fecha:}        & 11 de diciembre de 2026 \\[0.45em]
+  \end{tabular}
+
+  \vspace{1.5cm}
+  {\sffamily\bfseries Repositorio en GitHub:}\\[0.3em]
+  \url{\githubrepo}
+
+  \vfill
+  {\small\color{rulegray} Medellín, Colombia --- 2026\par}
+\end{titlepage}
+
+% ==================== 1. INTRODUCCIÓN ====================
+\section{Introducción}
+
+El presente informe documenta el diseño, implementación orientada a objetos en \textbf{Java 21}, modelado UML y verificación mediante pruebas automatizadas de los cinco ejercicios correspondientes a la \textbf{Actividad 1} de la asignatura \textit{Programación Orientada a Objetos} (semestre 2026-2S). Los enunciados fueron tomados directamente de la guía oficial del docente (\texttt{Ejercicios.Actividad.1-2026-2.pdf}), la cual reproduce cinco ejercicios de \textit{Lógica de Programación} de Efraín Oviedo (pp.~48--50).
+
+Cada ejercicio se estructuró como un módulo independiente por consola con dos clases claramente diferenciadas: una \textbf{clase de dominio} encapsulada (atributos privados, constructor con validación de entradas y métodos aritméticos con control de desbordamiento) y una clase \texttt{Principal} encargada exclusivamente de la interacción por consola (\texttt{Scanner}) y la presentación de resultados. La Tabla~\ref{tab:resumen-a1} sintetiza el alcance y la verificación consolidada de los cinco programas.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Resumen consolidado de los cinco ejercicios implementados en la Actividad 1.}
+  \label{tab:resumen-a1}
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    \textbf{Ej.} & \textbf{Paquete} & \textbf{Clase de dominio} & \textbf{Resultado de referencia} & \textbf{Pruebas} \\
+    \midrule
+    4  & \texttt{edades}           & \texttt{EdadesFamiliares} & Juan $=12 \Rightarrow$ Alb $=8$, Ana $=16$, Madre $=36$ & 10/10 PASS \\
+    5  & \texttt{pruebaescritorio} & \texttt{PruebaEscritorio} & Secuencia completa $\Rightarrow \text{SUMA}=60{,}5$     & 6/6 PASS   \\
+    12 & \texttt{salario}          & \texttt{SalarioEmpleado}  & Bruto $\$240.000$, Ret. $\$30.000$, Neto $\$210.000$    & 6/6 PASS   \\
+    14 & \texttt{potencias}        & \texttt{PotenciasNumero}  & $n=5 \Rightarrow n^2=25,\; n^3=125$                     & 7/7 PASS   \\
+    17 & \texttt{circulo}          & \texttt{Circulo}          & $r=3 \Rightarrow A\approx 28{,}2743,\; L\approx 18{,}8496$ & 8/8 PASS \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Todos los ejercicios compilan sin errores mediante \texttt{javac -encoding UTF-8} con bibliotecas estándar del JDK 21, sumando un total de \textbf{37/37 pruebas automatizadas aprobadas}. El código fuente definitivo se encuentra disponible en \url{\githubrepo}.
+
+% ==================== 2. EJERCICIO 4 ====================
+\section{Ejercicio resuelto N.\textdegree{} 4 --- Edades familiares}
+
+\subsection{Descripción del problema y desarrollo matemático}
+A la madre de Juan le preguntan su edad y responde que tiene tres hijos: Alberto tiene $\frac{2}{3}$ de la edad de Juan, Ana tiene $\frac{4}{3}$ de la edad de Juan y la edad de la madre es la suma de las edades de sus tres hijos. Dada la edad de Juan ($J \ge 0$), las edades restantes se calculan mediante aritmética real sin redondeos intermedios:
+\[
+  A = J \cdot \frac{2}{3}, \qquad N = J \cdot \frac{4}{3}, \qquad M = J + A + N = J\left(1 + \frac{2}{3} + \frac{4}{3}\right) = 3J.
+\]
+Por ejemplo, para $J = 12$: $A = 8$, $N = 16$ y $M = 36$. Para valores que no son múltiplos de $3$, como $J = 10$, se obtienen $A \approx 6{,}6667$, $N \approx 13{,}3333$ y $M = 30$.
+
+\subsection{Solución orientada a objetos}
+La clase \texttt{EdadesFamiliares} (paquete \texttt{edades}) encapsula el atributo \texttt{private final double edadJuan}, valida en su constructor que el valor sea finito y no negativo (\texttt{IllegalArgumentException}), y emplea las constantes reales \texttt{(2.0 / 3.0)} y \texttt{(4.0 / 3.0)} para evitar tanto la división entera accidental como desbordamientos intermedios antes de dividir. Cada método verifica la finitud del resultado (\texttt{Double.isFinite}) y lanza \texttt{ArithmeticException} en caso de desbordamiento numérico. La clase \texttt{Principal} lee la entrada aceptando punto o coma decimal, gestiona errores de entrada o aritméticos y formatea la salida.
+
+\lstinputlisting[caption={Clase de dominio \texttt{EdadesFamiliares.java} (Ejercicio 4).}]{../ejercicio_4/src/edades/EdadesFamiliares.java}
+\lstinputlisting[caption={Clase ejecutable \texttt{Principal.java} (Ejercicio 4).}]{../ejercicio_4/src/edades/Principal.java}
+
+\subsection{Diagrama de clases y evidencia de ejecución}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{assets/ejercicio_4_uml_clases.pdf}
+  \caption{Diagrama de clases vectorial del Ejercicio resuelto N.\textdegree{} 4 (paquete \texttt{edades}).}
+  \label{fig:uml-ej4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{assets/ejercicio_4_consola.png}
+  \caption{Ejecución real por consola del Ejercicio resuelto N.\textdegree{} 4 con edad de Juan igual a 12.}
+  \label{fig:con-ej4}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Resultados representativos de pruebas automatizadas (\texttt{EdadesFamiliaresTest}, 10/10 PASS).}
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    \textbf{ID} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+    \midrule
+    T01 & Juan $= 12$     & Alb $=8$, Ana $=16$, Madre $=36$         & Alb $=8$, Ana $=16$, Madre $=36$             & PASS \\
+    T02 & Juan $= 15$     & Alb $=10$, Ana $=20$, Madre $=45$        & Alb $=10$, Ana $=20$, Madre $=45$            & PASS \\
+    T03 & Juan $= 10$     & Alb $\approx 6{,}6667$, Ana $\approx 13{,}3333$, Mad $=30$ & Alb $=6{,}6667$, Ana $=13{,}3333$, Mad $=30{,}0$ & PASS \\
+    T05 & Juan $= -5$     & \texttt{IllegalArgumentException}        & \texttt{IllegalArgumentException}            & PASS \\
+    T08 & \texttt{"abc"}  & \texttt{IllegalArgumentException}        & \texttt{IllegalArgumentException}            & PASS \\
+    T10 & Juan $= 10^{308}$ & \texttt{ArithmeticException} (overflow) & \texttt{ArithmeticException}                & PASS \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==================== 3. EJERCICIO 5 ====================
+\section{Ejercicio resuelto N.\textdegree{} 5 --- Prueba de escritorio}
+
+\subsection{Descripción del problema y tabla de prueba de escritorio}
+El ejercicio solicita efectuar el seguimiento paso a paso del algoritmo secuencial con las variables \texttt{SUMA}, \texttt{X} e \texttt{Y}, empleando potenciación (\texttt{Y ** 2}, implementada en Java mediante \texttt{Math.pow(y, 2)}) y división real (\texttt{X / Y}). La Tabla~\ref{tab:escritorio-ej5} presenta la evolución exacta de cada variable después de cada instrucción; los guiones (\textemdash) indican variables que todavía no han recibido su primera asignación en el pseudocódigo.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Prueba de escritorio completa del algoritmo del Ejercicio resuelto N.\textdegree{} 5.}
+  \label{tab:escritorio-ej5}
+  \begin{tabular}{@{}clrrrl@{}}
+    \toprule
+    \textbf{Paso} & \textbf{Instrucción} & \textbf{SUMA} & \textbf{X} & \textbf{Y} & \textbf{Operación realizada} \\
+    \midrule
+    1 & \texttt{SUMA = 0}            & $0$      & ---    & --- & Inicialización de \texttt{SUMA} \\
+    2 & \texttt{X = 20}              & $0$      & $20$   & --- & Asignación inicial de \texttt{X} \\
+    3 & \texttt{SUMA = SUMA + X}     & $20$     & $20$   & --- & $0 + 20 = 20$ \\
+    4 & \texttt{Y = 40}              & $20$     & $20$   & $40$ & Asignación inicial de \texttt{Y} \\
+    5 & \texttt{X = X + Y ** 2}      & $20$     & $1620$ & $40$ & $20 + 40^2 = 20 + 1600 = 1620$ \\
+    6 & \texttt{SUMA = SUMA + X / Y} & $60{,}5$ & $1620$ & $40$ & $20 + 1620 / 40 = 20 + 40{,}5 = 60{,}5$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Solución orientada a objetos}
+La clase \texttt{PruebaEscritorio} (paquete \texttt{pruebaescritorio}) encapsula los atributos privados \texttt{suma}, \texttt{x} e \texttt{y} de tipo \texttt{double}. Antes de cada ejecución, el método privado \texttt{reiniciarEstado()} restablece las tres variables a cero, garantizando que dos invocaciones consecutivas sobre la misma instancia produzcan siempre $60{,}5$ sin acumular estados previos. El método \texttt{ejecutarConSeguimiento()} ejecuta las mismas seis instrucciones y genera la tabla formateada paso a paso con guiones en las columnas no asignadas.
+
+\lstinputlisting[caption={Clase de dominio \texttt{PruebaEscritorio.java} (Ejercicio 5).}]{../ejercicio_5/src/pruebaescritorio/PruebaEscritorio.java}
+\lstinputlisting[caption={Clase ejecutable \texttt{Principal.java} (Ejercicio 5).}]{../ejercicio_5/src/pruebaescritorio/Principal.java}
+
+\subsection{Diagrama de clases y evidencia de ejecución}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{assets/ejercicio_5_uml_clases.pdf}
+  \caption{Diagrama de clases vectorial del Ejercicio resuelto N.\textdegree{} 5 (paquete \texttt{pruebaescritorio}).}
+  \label{fig:uml-ej5}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.84\textwidth]{assets/ejercicio_5_consola.png}
+  \caption{Ejecución real por consola del Ejercicio resuelto N.\textdegree{} 5 mostrando la tabla paso a paso y el resultado $60{,}5$.}
+  \label{fig:con-ej5}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Resultados de pruebas automatizadas (\texttt{PruebaEscritorioTest}, 6/6 PASS).}
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    \textbf{ID} & \textbf{Caso evaluado} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+    \midrule
+    T01 & Constructor inicial         & \texttt{suma=0, x=0, y=0}          & \texttt{suma=0.0, x=0.0, y=0.0}      & PASS \\
+    T02 & \texttt{ejecutar()}         & \texttt{suma=60.5, x=1620, y=40}   & \texttt{suma=60.5, x=1620.0, y=40.0} & PASS \\
+    T03 & División real \texttt{x/y}  & $40{,}5$                           & $40{,}5000$                          & PASS \\
+    T04 & Dos ejecuciones seguidas    & $60{,}5$ en ambas                  & $60{,}5$ y $60{,}5$                  & PASS \\
+    T06 & Guiones en pasos 1 a 3      & \texttt{—} en X/Y no asignados     & Guiones presentes en pasos 1--3      & PASS \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==================== 4. EJERCICIO 12 ====================
+\section{Ejercicio propuesto N.\textdegree{} 12 --- Cálculo del salario}
+
+\subsection{Descripción del problema y desarrollo matemático}
+Un empleado trabaja $48$ horas en la semana a razón de $\$5.000$ por hora, con una retención en la fuente del 12,5\,\% sobre el salario bruto. Se trata de un ejercicio matemático bajo las condiciones hipotéticas del enunciado (no corresponde a una liquidación laboral colombiana vigente):
+\begin{align*}
+  \text{Salario bruto} &= 48 \times 5.000 = \$240.000, \\
+  \text{Retención en la fuente} &= 240.000 \times \frac{12{,}5}{100} = \$30.000, \\
+  \text{Salario neto} &= 240.000 - 30.000 = \$210.000.
+\end{align*}
+
+\subsection{Solución orientada a objetos}
+La clase \texttt{SalarioEmpleado} (paquete \texttt{salario}) encapsula \texttt{horasTrabajadas}, \texttt{valorHora} y \texttt{porcentajeRetencion} (en el rango $[0, 100]$) como atributos \texttt{private final double}, permitiendo reutilizar la clase con cualquier combinación válida de parámetros. El constructor rechaza valores negativos, porcentajes fuera de rango o no finitos (\texttt{IllegalArgumentException}), y los métodos \texttt{calcularSalarioBruto()}, \texttt{calcularRetencion()} y \texttt{calcularSalarioNeto()} comprueban la finitud de cada resultado lanzando \texttt{ArithmeticException} ante desbordamientos. La clase \texttt{Principal} instancia el caso exacto del enunciado y muestra los tres valores formateados.
+
+\lstinputlisting[caption={Clase de dominio \texttt{SalarioEmpleado.java} (Ejercicio 12).}]{../ejercicio_12/src/salario/SalarioEmpleado.java}
+\lstinputlisting[caption={Clase ejecutable \texttt{Principal.java} (Ejercicio 12).}]{../ejercicio_12/src/salario/Principal.java}
+
+\subsection{Diagrama de clases y evidencia de ejecución}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{assets/ejercicio_12_uml_clases.pdf}
+  \caption{Diagrama de clases vectorial del Ejercicio propuesto N.\textdegree{} 12 (paquete \texttt{salario}).}
+  \label{fig:uml-ej12}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{assets/ejercicio_12_consola.png}
+  \caption{Ejecución real por consola del Ejercicio propuesto N.\textdegree{} 12 con los valores del enunciado.}
+  \label{fig:con-ej12}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Resultados de pruebas automatizadas (\texttt{SalarioEmpleadoTest}, 6/6 PASS).}
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    \textbf{ID} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+    \midrule
+    E12-T01 & 48 h, \$5.000, 12,5\,\% & Bruto $240.000$, Ret. $30.000$, Neto $210.000$ & Coincidencia exacta & PASS \\
+    E12-T02 & 40 h, \$10.000, 10\,\%  & Bruto $400.000$, Ret. $40.000$, Neto $360.000$ & Coincidencia exacta & PASS \\
+    E12-T03 & 0 h y 0\,\% retención   & Bruto/Ret./Neto $= 0$; Neto $=$ Bruto          & Coincidencia exacta & PASS \\
+    E12-T04 & Negativos, $>100$\,\%, NaN/Inf & \texttt{IllegalArgumentException} (7/7) & 7/7 lanzadas        & PASS \\
+    E12-T06 & $10^{200}$ h, $10^{200}$/h     & \texttt{ArithmeticException} (overflow)        & Lanzada en 3 métodos & PASS \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==================== 5. EJERCICIO 14 ====================
+\section{Ejercicio propuesto N.\textdegree{} 14 --- Cuadrado y cubo de un número}
+
+\subsection{Descripción del problema y desarrollo matemático}
+Dado un número real finito $n \in \mathbb{R}$ (positivo, negativo, cero o decimal), se solicita calcular su cuadrado y su cubo:
+\[
+  n^2 = n \cdot n, \qquad n^3 = n \cdot n \cdot n.
+\]
+Para $n = 5$, se obtiene $n^2 = 25$ y $n^3 = 125$; para $n = -3$, $n^2 = 9$ y $n^3 = -27$; para $n = 2{,}5$, $n^2 = 6{,}25$ y $n^3 = 15{,}625$.
+
+\subsection{Solución orientada a objetos}
+La clase \texttt{PotenciasNumero} (paquete \texttt{potencias}) encapsula el atributo \texttt{private final double numero}, valida en su constructor que el valor sea finito y calcula \texttt{calcularCuadrado()} y \texttt{calcularCubo()} verificando con \texttt{Double.isFinite} que no exista desbordamiento a infinito (\texttt{ArithmeticException}). La clase \texttt{Principal} lee la entrada con \texttt{Scanner}, admite coma o punto decimal mediante \texttt{parsearNumero(String)} y maneja tanto entradas no numéricas como desbordamientos aritméticos.
+
+\lstinputlisting[caption={Clase de dominio \texttt{PotenciasNumero.java} (Ejercicio 14).}]{../ejercicio_14/src/potencias/PotenciasNumero.java}
+\lstinputlisting[caption={Clase ejecutable \texttt{Principal.java} (Ejercicio 14).}]{../ejercicio_14/src/potencias/Principal.java}
+
+\subsection{Diagrama de clases y evidencia de ejecución}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{assets/ejercicio_14_uml_clases.pdf}
+  \caption{Diagrama de clases vectorial del Ejercicio propuesto N.\textdegree{} 14 (paquete \texttt{potencias}).}
+  \label{fig:uml-ej14}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{assets/ejercicio_14_consola.png}
+  \caption{Ejecución real por consola del Ejercicio propuesto N.\textdegree{} 14 con el número $5$.}
+  \label{fig:con-ej14}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Resultados de pruebas automatizadas (\texttt{PotenciasNumeroTest}, 7/7 PASS).}
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    \textbf{ID} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+    \midrule
+    E14-T01 & $5$           & Cuadrado $=25$, Cubo $=125$        & $25{,}0$ y $125{,}0$          & PASS \\
+    E14-T02 & $-3$          & Cuadrado $=9$, Cubo $=-27$         & $9{,}0$ y $-27{,}0$           & PASS \\
+    E14-T03 & $0$           & Cuadrado $=0$, Cubo $=0$           & $0{,}0$ y $0{,}0$             & PASS \\
+    E14-T04 & $2{,}5$       & Cuadrado $=6{,}25$, Cubo $=15{,}625$ & $6{,}25$ y $15{,}625$       & PASS \\
+    E14-T06 & $10^{200}$, $10^{120}$ & \texttt{ArithmeticException} & Lanzada correctamente       & PASS \\
+    E14-T07 & \texttt{"texto"}, \texttt{""} & \texttt{IllegalArgumentException} & Rechazadas sin bloqueo & PASS \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==================== 6. EJERCICIO 17 ====================
+\section{Ejercicio propuesto N.\textdegree{} 17 --- Área y longitud de la circunferencia}
+
+\subsection{Descripción del problema y desarrollo matemático}
+Dado el radio $r \ge 0$ de un círculo, se calculan su área y la longitud de su circunferencia utilizando la constante \texttt{Math.PI}:
+\[
+  A = \pi r^2, \qquad L = 2\pi r.
+\]
+Sustitución numérica de referencia para $r = 3$:
+\[
+  A = \pi \cdot 3^2 = 9\pi \approx 28{,}274334, \qquad L = 2\pi \cdot 3 = 6\pi \approx 18{,}849556.
+\]
+Se admite $r = 0$ como caso degenerado válido (círculo puntual con $A = 0$ y $L = 0$) y se rechazan radios negativos o valores no finitos.
+
+\subsection{Solución orientada a objetos}
+La clase \texttt{Circulo} (paquete \texttt{circulo}) almacena \texttt{private final double radio}, valida en su constructor que el radio sea finito y no negativo, y expone los métodos \texttt{calcularArea()}, \texttt{calcularLongitud\-Circunferencia()} (ambos con validación de finitud ante desbordamientos) y \texttt{getRadio()}. La clase \texttt{Principal} lee el radio por consola aceptando punto o coma decimal e informa con claridad cualquier error de validación o desbordamiento.
+
+\lstinputlisting[caption={Clase de dominio \texttt{Circulo.java} (Ejercicio 17).}]{../ejercicio_17/src/circulo/Circulo.java}
+\lstinputlisting[caption={Clase ejecutable \texttt{Principal.java} (Ejercicio 17).}]{../ejercicio_17/src/circulo/Principal.java}
+
+\subsection{Diagrama de clases y evidencia de ejecución}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{assets/ejercicio_17_uml_clases.pdf}
+  \caption{Diagrama de clases vectorial del Ejercicio propuesto N.\textdegree{} 17 (paquete \texttt{circulo}).}
+  \label{fig:uml-ej17}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{assets/ejercicio_17_consola.png}
+  \caption{Ejecución real por consola del Ejercicio propuesto N.\textdegree{} 17 con radio igual a 3.}
+  \label{fig:con-ej17}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Resultados representativos de pruebas automatizadas (\texttt{CirculoTest}, 8/8 PASS; la tolerancia $<10^{-9}$ se verifica sobre los valores \texttt{double} sin redondear).}
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    \textbf{Caso} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+    \midrule
+    C1 & $r = 3$        & $A \approx 28{,}274334,\; L \approx 18{,}849556$ & Coincidencia ($<10^{-9}$) & PASS \\
+    C2 & $r = 1$        & $A = \pi,\; L = 2\pi$                            & Coincidencia ($<10^{-9}$) & PASS \\
+    C3 & $r = 0$        & $A = 0,\; L = 0$ (caso degenerado)               & $0{,}0$ y $0{,}0$         & PASS \\
+    C5 & $r = -2$       & \texttt{IllegalArgumentException}                & Lanzada correctamente     & PASS \\
+    C7 & \texttt{"abc"} & \texttt{IllegalArgumentException}                & Rechazada sin bloqueo     & PASS \\
+    C8 & $10^{200}$, \texttt{MAX\_VALUE} & \texttt{ArithmeticException} (overflow) & Lanzada en área y longitud & PASS \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==================== 7. REFERENCIAS ====================
+\section{Referencias bibliográficas y repositorio}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item Arboleda Mazo, W.~H. (2026). \textit{Actividad 1: Individual --- Programación Orientada a Objetos 2026-2S} [\texttt{Ejercicios.Actividad.1-2026-2.pdf}]. Universidad Nacional de Colombia, Sede Medellín.
+  \item Oviedo, E. \textit{Lógica de Programación} (pp.~48--50; enunciados reproducidos en la guía oficial de la Actividad 1 del curso).
+  \item Oracle Corporation. \textit{Java Platform, Standard Edition 21 API Specification}. Disponible en: \url{https://docs.oracle.com/en/java/javase/21/docs/api/}.
+  \item Repositorio oficial de la Actividad 1 en GitHub: \url{\githubrepo}.
+\end{enumerate}
+
+\end{document}

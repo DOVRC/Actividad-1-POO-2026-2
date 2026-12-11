@@ -1,0 +1,42 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "SansSerif"
+skinparam defaultFontSize 14
+skinparam classFontSize 15
+skinparam packageFontSize 15
+skinparam nodesep 30
+skinparam ranksep 30
+skinparam shadowing false
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #2B4C7E
+    ArrowColor #2B4C7E
+    HeaderBackgroundColor #EEF3FA
+}
+
+package "pruebaescritorio" {
+    class Principal {
+        + {static} main(args : String[]) : void
+    }
+
+    class PruebaEscritorio {
+        - suma : double
+        - x : double
+        - y : double
+        --
+        + PruebaEscritorio()
+        + getSuma() : double
+        + getX() : double
+        + getY() : double
+        + ejecutar() : double
+        + ejecutarConSeguimiento() : String
+        - reiniciarEstado() : void
+        - agregarFila(tabla : StringBuilder, paso : int, instruccion : String,
+                      colSuma : String, colX : String, colY : String) : void
+        - formatearNumero(valor : double) : String
+    }
+
+    Principal ..> PruebaEscritorio : <<usa>>
+}
+@enduml

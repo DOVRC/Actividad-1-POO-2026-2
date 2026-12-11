@@ -1,0 +1,45 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "SansSerif"
+skinparam defaultFontSize 14
+skinparam classFontSize 15
+skinparam packageFontSize 15
+skinparam nodesep 30
+skinparam ranksep 30
+skinparam shadowing false
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #2B4C7E
+    ArrowColor #2B4C7E
+    HeaderBackgroundColor #EEF3FA
+}
+
+package "salario" {
+    class Principal {
+        - {static} HORAS_ENUNCIADO : double = 48.0 {final}
+        - {static} VALOR_HORA_ENUNCIADO : double = 5000.0 {final}
+        - {static} PORCENTAJE_RETENCION_ENUNCIADO : double = 12.5 {final}
+        --
+        + {static} main(args : String[]) : void
+    }
+
+    class SalarioEmpleado {
+        - horasTrabajadas : double {final}
+        - valorHora : double {final}
+        - porcentajeRetencion : double {final}
+        --
+        + SalarioEmpleado(horasTrabajadas : double,
+                          valorHora : double,
+                          porcentajeRetencion : double)
+        + calcularSalarioBruto() : double
+        + calcularRetencion() : double
+        + calcularSalarioNeto() : double
+        + getHorasTrabajadas() : double
+        + getValorHora() : double
+        + getPorcentajeRetencion() : double
+    }
+
+    Principal ..> SalarioEmpleado : <<usa>>
+}
+@enduml
